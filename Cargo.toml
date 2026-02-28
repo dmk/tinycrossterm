@@ -1,0 +1,19 @@
+[package]
+name = "tinycrossterm"
+version = "0.1.0"
+edition = "2021"
+description = "Minimal, feature-gated, WASM-compatible subset of crossterm"
+license = "MIT"
+repository = "https://github.com/dmk/tinycrossterm"
+keywords = ["terminal", "crossterm", "wasm", "tui", "wasi"]
+categories = ["command-line-interface"]
+rust-version = "1.85"
+
+[features]
+default = ["events", "terminal", "execute"]
+events = []
+terminal = []
+execute = []
+
+[target.'cfg(any(unix, target_os = "wasi"))'.dependencies]
+libc = "0.2"
